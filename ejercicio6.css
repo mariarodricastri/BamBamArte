@@ -1,0 +1,330 @@
+
+
+@font-face {
+font-family: 'Tiponombres'; /* El nombre que tú quieras darle */
+src: url('./Tipografias/Outfit.ttf') format('truetype'); /* Ruta a tu archivo de fuente */   
+font-weight: normal;/* Cambia a 'bold' si es necesario */
+font-style: normal;
+}
+
+
+body {
+  background: linear-gradient(180deg, #f0f7fb 0%, #cce6f4 55%, #8bc4df 100%) !important;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ==========================================================================
+                                  CABECERA
+   ========================================================================== */
+
+.cabecera-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;             
+    border-bottom: 2px solid #CCE7FF;
+    padding:15px;
+
+}
+
+
+/* IZQUIERDA - (Logo + Texto) */
+.logo-grupo {
+    display: flex;       
+    align-items: center; 
+    gap: 15px;           
+}
+
+
+/* Tamaño del logo */
+.logo {
+    height:40px; 
+    width: auto;
+
+}
+
+
+/* Escuela de Arte de León */
+.nombre-escuela {
+    font-weight: 100;    
+    color: #1e293b;      
+    font-size: 0.95rem;
+    font-family:Tiponombres;
+}
+
+
+/* GI - DERECHA */
+.etiqueta-curso {
+    background-color: #fce7f3; 
+    color: #ff0060;            
+    padding: 6px 14px;         
+    border-radius: 20px;      
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family:Tiponombres;          
+}
+
+
+
+.texto-galeria {
+    max-width: 1220px;          
+    margin: 40px auto 30px auto; 
+    padding: 0 20px;             
+}
+
+.titulo1 {
+    display: block;              
+    font-size: 0.8rem;           
+    font-weight: 700;            
+    letter-spacing: 1.5px;       
+    color: #ff0060;              
+    margin-bottom: 8px;
+    font-family:Tiponombres;  
+
+}
+
+
+.titulo-principal {
+    font-size: 2.4rem;          
+    color: #153e75;              
+    margin: 0 0 15px 0;          
+    line-height: 1.2;
+    font-family:Tiponombres;              
+}
+
+.titulo-principal span {
+    color: #ff0060;
+}
+
+
+.texto {
+    font-size: 17px;           
+    color: #334155;              
+    max-width: 750px;            
+    margin: 0;
+    font-family:Tiponombres; 
+    text-align: justify;
+}
+
+.texto strong {
+    color: #153e75;              
+    font-weight: 600;
+}
+
+
+
+/* ==========================================================================
+                                 FOTOS
+   ========================================================================== */
+
+
+/* El main donde esta contenido todo*/
+.caja {
+    width: min(100% - 2rem, 1250px); 
+    margin-inline: auto;
+}
+
+
+/* Asegura que los márgenes internos no desajusten el ancho */
+* {
+    box-sizing: border-box;
+}
+
+/* 1. LAS GALERÍAS */
+.galeria { 
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* <-- CENTRA LOS 2 ÚLTIMOS CARTELES */
+    gap: 15px;                         
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* Tamaño de las imágenes dentro de la galería */ 
+.galeria img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+article img {
+    transition: transform 250ms ease;
+}
+
+article:hover img {
+    transform: scale(1.01);
+}
+
+article:hover {
+     box-shadow: 0 12px 28px rgba(255, 0, 96, 0.3);
+     border-color: rgba(255, 0, 96, 0.30);
+}
+
+/* Borde y resplandor rosa para el cartel ganador */
+article.ganador {
+    border: 3px solid #ff0060;
+    box-shadow: 0 12px 28px rgba(214, 31, 105, 0.25);
+}
+
+
+/* 2. CADA TARJETA DE CARTEL */ 
+article {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: border-color 250ms ease;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 8px 20px rgba(30, 80, 120, 0.12);
+    padding: 15px;
+    gap: 8px;
+}
+
+/* 2 columnas */ 
+@media (min-width: 600px) { 
+    article { 
+        width: calc(50% - 8px); 
+    } 
+} 
+
+
+@media (min-width: 900px) { 
+    /* todas las galerías van en 4 columnas*/
+    article { 
+        width: calc(25% - 12px); 
+    } 
+
+    /* EXCEPCIÓN: Los premiados de arriba se quedan más grandes en 3 columnas (y los 2 últimos centrados) */
+    .galeria.premiados article {
+        width: calc(33.333% - 10px);
+    }
+}
+
+
+/* ==========================================================================
+                                 seccion 1
+   ========================================================================== */
+
+/* Títulos de cada sección */
+.titulo-seccion {
+    font-family: Tiponombres;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: #ff0060;;
+    text-decoration: underline;
+    margin: 30px 0 15px 0;
+}
+
+
+/* Nombres personas */ 
+.nombres {
+    color: #95A9C7;
+    display: flex;           
+    justify-content: space-between; 
+    align-items: center; 
+    font-family: Tiponombres; 
+    font-size: 13px; 
+
+}
+
+.negrita-ganador {
+    font-weight: bold;
+    color:#ff0060;
+}
+
+
+
+.negrita {
+    color:#ff0060;
+}
+
+.nombre p {
+    margin: 0; 
+
+}
+
+/* ==========================================================================
+                                 FOOTER
+   ========================================================================== */
+
+footer {
+    border-top: 2px solid #CCE7FF;
+    background-color: white; 
+    margin:0;
+    padding: 20px;
+
+}
+
+a {
+    color: #95A9C7;
+    font-family:"Tiponombres";
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin:0; 
+}
+
+a:hover {
+    color: #ff0060;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+                                  COPOS
+   ========================================================================== */
+
+
+/* Contenedor fijo que cubre toda la pantalla sin bloquear clics */
+.nieve {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Permite hacer clic en botones o formularios detrás de la nieve */
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Estilo base de cada copo */
+.copo {
+  position: absolute;
+  top: -10%;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(55, 115, 165, 0.55); 
+  font-size: 50px !important;
+  user-select: none;
+  animation: caer linear infinite;
+}
+
+/* Animación de caída vertical y balanceo */
+@keyframes caer {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+/* Posición horizontal y velocidad distinta para cada uno de los 10 copos */
+.copo:nth-child(1)  { left: 5%;  animation-duration: 8s;  animation-delay: 0s;   font-size: 1.2em; }
+.copo:nth-child(2)  { left: 15%; animation-duration: 11s; animation-delay: 2s;   font-size: 1.8em; }
+.copo:nth-child(3)  { left: 25%; animation-duration: 7s;  animation-delay: 4s;   font-size: 1em;   }
+.copo:nth-child(4)  { left: 35%; animation-duration: 12s; animation-delay: 1s;   font-size: 1.6em; }
+.copo:nth-child(5)  { left: 48%; animation-duration: 9s;  animation-delay: 3s;   font-size: 1.3em; }
+.copo:nth-child(6)  { left: 60%; animation-duration: 10s; animation-delay: 0.5s; font-size: 1.9em; }
+.copo:nth-child(7)  { left: 72%; animation-duration: 8s;  animation-delay: 2.5s; font-size: 1.1em; }
+.copo:nth-child(8)  { left: 82%; animation-duration: 13s; animation-delay: 1.5s; font-size: 1.7em; }
+.copo:nth-child(9)  { left: 90%; animation-duration: 9s;  animation-delay: 3.5s; font-size: 1.4em; }
+.copo:nth-child(10) { left: 96%; animation-duration: 10s; animation-delay: 0.2s; font-size: 1.2em; }
+
+
